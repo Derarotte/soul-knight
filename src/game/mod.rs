@@ -13,6 +13,12 @@ use crate::systems::SystemsPlugin;
 use crate::resources::*;
 use crate::states::GameState;
 
+/// 字体资源
+#[derive(Resource, Debug)]
+pub struct FontAssets {
+    pub chinese_font: Handle<Font>,
+}
+
 pub struct GamePlugin;
 
 impl Plugin for GamePlugin {
@@ -36,7 +42,7 @@ impl Plugin for GamePlugin {
                 SystemsPlugin,
             ))
             // 游戏启动设置
-            .add_systems(Startup, setup::setup_camera)
+            .add_systems(Startup, (setup::setup_camera, setup::load_fonts))
             // 加载状态系统
             .add_systems(
                 Update,

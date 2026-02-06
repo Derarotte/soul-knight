@@ -4,13 +4,16 @@ use bevy::prelude::*;
 
 use super::components::*;
 use crate::states::GameState;
+use crate::game::FontAssets;
 
 const NORMAL_BUTTON: Color = Color::srgb(0.2, 0.2, 0.3);
 const HOVERED_BUTTON: Color = Color::srgb(0.3, 0.3, 0.5);
 const PRESSED_BUTTON: Color = Color::srgb(0.4, 0.4, 0.6);
 
 /// 生成主菜单
-pub fn spawn_main_menu(mut commands: Commands) {
+pub fn spawn_main_menu(mut commands: Commands, font_assets: Res<FontAssets>) {
+    let font = font_assets.chinese_font.clone();
+    
     commands
         .spawn((
             MainMenuRoot,
@@ -30,6 +33,7 @@ pub fn spawn_main_menu(mut commands: Commands) {
             parent.spawn((
                 Text::new("元气骑士"),
                 TextFont {
+                    font: font.clone(),
                     font_size: 72.0,
                     ..default()
                 },
@@ -41,23 +45,23 @@ pub fn spawn_main_menu(mut commands: Commands) {
             ));
 
             // 开始游戏按钮
-            spawn_button(parent, "开始游戏", ButtonType::StartGame);
+            spawn_button(parent, "开始游戏", ButtonType::StartGame, font.clone());
 
             // 继续游戏按钮
-            spawn_button(parent, "继续游戏", ButtonType::Continue);
+            spawn_button(parent, "继续游戏", ButtonType::Continue, font.clone());
 
             // 设置按钮
-            spawn_button(parent, "设置", ButtonType::Options);
+            spawn_button(parent, "设置", ButtonType::Options, font.clone());
 
             // 退出按钮
-            spawn_button(parent, "退出", ButtonType::Quit);
+            spawn_button(parent, "退出", ButtonType::Quit, font.clone());
         });
 
     info!("Main menu spawned");
 }
 
 /// 生成按钮
-fn spawn_button(parent: &mut ChildBuilder, text: &str, button_type: ButtonType) {
+fn spawn_button(parent: &mut ChildBuilder, text: &str, button_type: ButtonType, font: Handle<Font>) {
     parent
         .spawn((
             button_type,
@@ -76,6 +80,7 @@ fn spawn_button(parent: &mut ChildBuilder, text: &str, button_type: ButtonType) 
             button.spawn((
                 Text::new(text),
                 TextFont {
+                    font,
                     font_size: 28.0,
                     ..default()
                 },
@@ -139,7 +144,9 @@ pub fn cleanup_main_menu(
 }
 
 /// 生成暂停菜单
-pub fn spawn_pause_menu(mut commands: Commands) {
+pub fn spawn_pause_menu(mut commands: Commands, font_assets: Res<FontAssets>) {
+    let font = font_assets.chinese_font.clone();
+    
     commands
         .spawn((
             PauseMenuRoot,
@@ -159,6 +166,7 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             parent.spawn((
                 Text::new("暂停"),
                 TextFont {
+                    font: font.clone(),
                     font_size: 48.0,
                     ..default()
                 },
@@ -170,10 +178,10 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             ));
 
             // 继续按钮
-            spawn_button(parent, "继续游戏", ButtonType::Resume);
+            spawn_button(parent, "继续游戏", ButtonType::Resume, font.clone());
 
             // 返回主菜单
-            spawn_button(parent, "返回主菜单", ButtonType::MainMenu);
+            spawn_button(parent, "返回主菜单", ButtonType::MainMenu, font.clone());
         });
 
     info!("Pause menu spawned");

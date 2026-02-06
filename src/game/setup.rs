@@ -3,6 +3,7 @@
 use bevy::prelude::*;
 
 use crate::states::GameState;
+use super::FontAssets;
 
 /// 设置2D相机
 pub fn setup_camera(mut commands: Commands) {
@@ -16,6 +17,13 @@ pub fn setup_camera(mut commands: Commands) {
     ));
     
     info!("Camera initialized");
+}
+
+/// 加载字体
+pub fn load_fonts(mut commands: Commands, asset_server: Res<AssetServer>) {
+    let chinese_font = asset_server.load("fonts/msyh.ttc");
+    commands.insert_resource(FontAssets { chinese_font });
+    info!("Fonts loading...");
 }
 
 /// 检查资源加载完成

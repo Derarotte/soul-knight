@@ -5,9 +5,12 @@ use bevy::prelude::*;
 use super::components::*;
 use crate::player::Player;
 use crate::components::*;
+use crate::game::FontAssets;
 
 /// 生成HUD
-pub fn spawn_hud(mut commands: Commands) {
+pub fn spawn_hud(mut commands: Commands, font_assets: Res<FontAssets>) {
+    let font = font_assets.chinese_font.clone();
+    
     commands
         .spawn((
             HudRoot,
@@ -104,6 +107,7 @@ pub fn spawn_hud(mut commands: Commands) {
                         AmmoDisplay,
                         Text::new("10 / 10"),
                         TextFont {
+                            font: font.clone(),
                             font_size: 24.0,
                             ..default()
                         },
