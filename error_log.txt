@@ -1,0 +1,696 @@
+    Checking soul_knight v0.1.0 (C:\Users\w2107\Desktop\knight)
+warning: unused import: `super::room::*`
+ --> src\dungeon\generator.rs:6:5
+  |
+6 | use super::room::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `room::*`
+  --> src\dungeon\mod.rs:12:9
+   |
+12 | pub use room::*;
+   |         ^^^^^^^
+
+warning: unused import: `tile::*`
+  --> src\dungeon\mod.rs:13:9
+   |
+13 | pub use tile::*;
+   |         ^^^^^^^
+
+warning: unused import: `components::*`
+  --> src\ui\mod.rs:13:9
+   |
+13 | pub use components::*;
+   |         ^^^^^^^^^^^^^
+
+warning: use of deprecated function `rand::thread_rng`: Renamed to `rng`
+ --> src\utils.rs:8:25
+  |
+8 |     let mut rng = rand::thread_rng();
+  |                         ^^^^^^^^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `rand::thread_rng`: Renamed to `rng`
+  --> src\utils.rs:43:25
+   |
+43 |     let mut rng = rand::thread_rng();
+   |                         ^^^^^^^^^^
+
+warning: use of deprecated function `rand::thread_rng`: Renamed to `rng`
+  --> src\utils.rs:50:25
+   |
+50 |     let mut rng = rand::thread_rng();
+   |                         ^^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\dungeon\generator.rs:96:30
+   |
+96 |         let parent_idx = rng.gen_range(0..rooms.len());
+   |                              ^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_bool`: Renamed to `random_bool`
+   --> src\dungeon\generator.rs:117:31
+    |
+117 |                 } else if rng.gen_bool(0.15) {
+    |                               ^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_bool`: Renamed to `random_bool`
+   --> src\dungeon\generator.rs:119:31
+    |
+119 |                 } else if rng.gen_bool(0.1) {
+    |                               ^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\utils.rs:10:13
+   |
+10 |         rng.gen_range(min.x..max.x),
+   |             ^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\utils.rs:11:13
+   |
+11 |         rng.gen_range(min.y..max.y),
+   |             ^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\utils.rs:44:21
+   |
+44 |     let angle = rng.gen_range(0.0..std::f32::consts::TAU);
+   |                     ^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\utils.rs:51:21
+   |
+51 |     let angle = rng.gen_range(0.0..std::f32::consts::TAU);
+   |                     ^^^^^^^^^
+
+warning: use of deprecated method `rand::Rng::gen_range`: Renamed to `random_range`
+  --> src\utils.rs:52:24
+   |
+52 |     let distance = rng.gen_range(0.0..radius);
+   |                        ^^^^^^^^^
+
+warning: unused variable: `commands`
+  --> src\systems\damage.rs:19:9
+   |
+19 |     mut commands: Commands,
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_commands`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+  --> src\systems\damage.rs:19:5
+   |
+19 |     mut commands: Commands,
+   |     ----^^^^^^^^
+   |     |
+   |     help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: multiple fields are never read
+  --> src\player\components.rs:15:9
+   |
+13 | pub struct PlayerStats {
+   |            ----------- fields in this struct
+14 |     /// 瑙掕壊ID
+15 |     pub character_id: String,
+   |         ^^^^^^^^^^^^
+16 |     /// 瑙掕壊鍚嶇О
+17 |     pub character_name: String,
+   |         ^^^^^^^^^^^^^^
+18 |     /// 鎶€鑳藉喎鍗存椂闂?19 |     pub skill_cooldown: f32,
+   |         ^^^^^^^^^^^^^^
+20 |     /// 鎶€鑳借鏃跺櫒
+21 |     pub skill_timer: Timer,
+   |         ^^^^^^^^^^^
+22 |     /// 闂伩鍐峰嵈
+23 |     pub dodge_cooldown: f32,
+   |         ^^^^^^^^^^^^^^
+24 |     /// 闂伩璁℃椂鍣?25 |     pub dodge_timer: Timer,
+   |         ^^^^^^^^^^^
+26 |     /// 鏄惁鍦ㄩ棯閬夸腑
+27 |     pub is_dodging: bool,
+   |         ^^^^^^^^^^
+   |
+   = note: `PlayerStats` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+warning: fields `primary`, `secondary`, and `current_slot` are never read
+  --> src\player\components.rs:61:9
+   |
+59 | pub struct PlayerWeapons {
+   |            ------------- fields in this struct
+60 |     /// 涓绘鍣?61 |     pub primary: Option<Entity>,
+   |         ^^^^^^^
+62 |     /// 鍓鍣?63 |     pub secondary: Option<Entity>,
+   |         ^^^^^^^^^
+64 |     /// 褰撳墠浣跨敤鐨勬鍣ㄦЫ (0=涓绘鍣? 1=鍓鍣?
+65 |     pub current_slot: usize,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `PlayerWeapons` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `damage` and `source` are never read
+  --> src\player\components.rs:81:9
+   |
+80 | pub struct PlayerDamageEvent {
+   |            ----------------- fields in this struct
+81 |     pub damage: f32,
+   |         ^^^^^^
+82 |     pub source: DamageSource,
+   |         ^^^^^^
+   |
+   = note: `PlayerDamageEvent` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `amount` is never read
+  --> src\player\components.rs:88:9
+   |
+87 | pub struct PlayerHealEvent {
+   |            --------------- field in this struct
+88 |     pub amount: f32,
+   |         ^^^^^^
+   |
+   = note: `PlayerHealEvent` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: variants `Minion` and `Boss` are never constructed
+  --> src\enemy\components.rs:13:5
+   |
+11 | pub enum EnemyType {
+   |          --------- variants in this enum
+12 |     /// 鏅€氬皬鍏?13 |     Minion,
+   |     ^^^^^^
+...
+21 |     Boss,
+   |     ^^^^
+   |
+   = note: `EnemyType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Patrol`, `Flee`, and `Stunned` are never constructed
+  --> src\enemy\components.rs:29:5
+   |
+26 | pub enum EnemyAiState {
+   |          ------------ variants in this enum
+...
+29 |     Patrol,
+   |     ^^^^^^
+...
+32 |     Flee,
+   |     ^^^^
+33 |     Stunned,
+   |     ^^^^^^^
+   |
+   = note: `EnemyAiState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `attack_cooldown` is never read
+  --> src\enemy\components.rs:44:9
+   |
+38 | pub struct EnemyAi {
+   |            ------- field in this struct
+...
+44 |     pub attack_cooldown: f32,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `EnemyAi` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `enemy_id`, `enemy_name`, and `exp_value` are never read
+  --> src\enemy\components.rs:70:9
+   |
+68 | pub struct EnemyStats {
+   |            ---------- fields in this struct
+69 |     /// 鏁屼汉ID
+70 |     pub enemy_id: String,
+   |         ^^^^^^^^
+71 |     /// 鏁屼汉鍚嶇О
+72 |     pub enemy_name: String,
+   |         ^^^^^^^^^^
+...
+76 |     pub exp_value: u32,
+   |         ^^^^^^^^^
+   |
+   = note: `EnemyStats` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `entity`, `position`, `enemy_type`, and `coin_drop` are never read
+  --> src\enemy\components.rs:93:9
+   |
+92 | pub struct EnemyDeathEvent {
+   |            --------------- fields in this struct
+93 |     pub entity: Entity,
+   |         ^^^^^^
+94 |     pub position: Vec3,
+   |         ^^^^^^^^
+95 |     pub enemy_type: EnemyType,
+   |         ^^^^^^^^^^
+96 |     pub coin_drop: u32,
+   |         ^^^^^^^^^
+   |
+   = note: `EnemyDeathEvent` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `current_wave`, `enemies_per_wave`, and `wave_interval` are never read
+  --> src\enemy\spawner.rs:41:9
+   |
+39 | pub struct EnemySpawner {
+   |            ------------ fields in this struct
+40 |     /// 褰撳墠娉㈡
+41 |     pub current_wave: u32,
+   |         ^^^^^^^^^^^^
+42 |     /// 姣忔尝鏁屼汉鏁伴噺
+43 |     pub enemies_per_wave: u32,
+   |         ^^^^^^^^^^^^^^^^
+44 |     /// 娉㈡闂撮殧
+45 |     pub wave_interval: Timer,
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `EnemySpawner` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: multiple variants are never constructed
+  --> src\weapon\components.rs:15:5
+   |
+11 | pub enum WeaponType {
+   |          ---------- variants in this enum
+...
+15 |     Rifle,
+   |     ^^^^^
+16 |     /// 闇板脊鏋?17 |     Shotgun,
+   |     ^^^^^^^
+18 |     /// 鍐查攱鏋?19 |     SMG,
+   |     ^^^
+20 |     /// 鐙欏嚮鏋?21 |     Sniper,
+   |     ^^^^^^
+22 |     /// 婵€鍏夋灙
+23 |     Laser,
+   |     ^^^^^
+24 |     /// 鐏绛?25 |     RocketLauncher,
+   |     ^^^^^^^^^^^^^^
+26 |     /// 杩戞垬姝﹀櫒
+27 |     Melee,
+   |     ^^^^^
+28 |     /// 寮撶
+29 |     Bow,
+   |     ^^^
+30 |     /// 娉曟潠
+31 |     Staff,
+   |     ^^^^^
+   |
+   = note: `WeaponType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> src\weapon\components.rs:38:9
+   |
+36 | pub struct WeaponStats {
+   |            ----------- fields in this struct
+37 |     /// 姝﹀櫒ID
+38 |     pub weapon_id: String,
+   |         ^^^^^^^^^
+39 |     /// 姝﹀櫒鍚嶇О
+40 |     pub weapon_name: String,
+   |         ^^^^^^^^^^^
+41 |     /// 姝﹀櫒绫诲瀷
+42 |     pub weapon_type: WeaponType,
+   |         ^^^^^^^^^^^
+...
+46 |     pub fire_rate: f32,
+   |         ^^^^^^^^^
+...
+52 |     pub reload_time: f32,
+   |         ^^^^^^^^^^^
+...
+56 |     pub accuracy: f32,
+   |         ^^^^^^^^
+...
+60 |     pub energy_cost: f32,
+   |         ^^^^^^^^^^^
+61 |     /// 鏆村嚮鐜囧姞鎴?62 |     pub crit_bonus: f32,
+   |         ^^^^^^^^^^
+   |
+   = note: `WeaponStats` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `shooter` is never read
+   --> src\weapon\components.rs:106:9
+    |
+105 | pub struct ShootEvent {
+    |            ---------- field in this struct
+106 |     pub shooter: Entity,
+    |         ^^^^^^^
+    |
+    = note: `ShootEvent` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: struct `WeaponPresets` is never constructed
+   --> src\weapon\components.rs:114:12
+    |
+114 | pub struct WeaponPresets;
+    |            ^^^^^^^^^^^^^
+
+warning: associated functions `pistol`, `shotgun`, `rifle`, and `staff` are never used
+   --> src\weapon\components.rs:117:12
+    |
+116 | impl WeaponPresets {
+    | ------------------ associated functions in this implementation
+117 |     pub fn pistol() -> WeaponStats {
+    |            ^^^^^^
+...
+135 |     pub fn shotgun() -> WeaponStats {
+    |            ^^^^^^^
+...
+153 |     pub fn rifle() -> WeaponStats {
+    |            ^^^^^
+...
+171 |     pub fn staff() -> WeaponStats {
+    |            ^^^^^
+
+warning: fields `speed` and `pierce_remaining` are never read
+  --> src\weapon\bullet.rs:17:9
+   |
+15 | pub struct BulletStats {
+   |            ----------- fields in this struct
+16 |     pub damage: f32,
+17 |     pub speed: f32,
+   |         ^^^^^
+18 |     pub pierce_remaining: u32,
+   |         ^^^^^^^^^^^^^^^^
+   |
+   = note: `BulletStats` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `bullet`, `target`, `damage`, and `position` are never read
+  --> src\weapon\bullet.rs:39:9
+   |
+38 | pub struct BulletHitEvent {
+   |            -------------- fields in this struct
+39 |     pub bullet: Entity,
+   |         ^^^^^^
+40 |     pub target: Entity,
+   |         ^^^^^^
+41 |     pub damage: f32,
+   |         ^^^^^^
+42 |     pub position: Vec3,
+   |         ^^^^^^^^
+   |
+   = note: `BulletHitEvent` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `id`, `room_type`, and `cleared` are never read
+  --> src\dungeon\generator.rs:24:9
+   |
+23 | pub struct RoomData {
+   |            -------- fields in this struct
+24 |     pub id: u32,
+   |         ^^
+25 |     pub room_type: RoomType,
+   |         ^^^^^^^^^
+...
+28 |     pub cleared: bool,
+   |         ^^^^^^^
+   |
+   = note: `RoomData` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `to_vec2` is never used
+  --> src\dungeon\generator.rs:50:12
+   |
+40 | impl Direction {
+   | -------------- method in this implementation
+...
+50 |     pub fn to_vec2(&self) -> Vec2 {
+   |            ^^^^^^^
+
+warning: struct `Room` is never constructed
+ --> src\dungeon\room.rs:7:12
+  |
+7 | pub struct Room;
+  |            ^^^^
+
+warning: struct `Door` is never constructed
+  --> src\dungeon\room.rs:11:12
+   |
+11 | pub struct Door {
+   |            ^^^^
+
+warning: variants `Door`, `Water`, `Lava`, and `Pit` are never constructed
+  --> src\dungeon\tile.rs:14:5
+   |
+11 | pub enum TileType {
+   |          -------- variants in this enum
+...
+14 |     Door,
+   |     ^^^^
+15 |     Water,
+   |     ^^^^^
+16 |     Lava,
+   |     ^^^^
+17 |     Pit,
+   |     ^^^
+   |
+   = note: `TileType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `CharacterSelect` and `GameOver` are never constructed
+  --> src\states.rs:14:5
+   |
+7  | pub enum GameState {
+   |          --------- variants in this enum
+...
+14 |     CharacterSelect,
+   |     ^^^^^^^^^^^^^^^
+...
+20 |     GameOver,
+   |     ^^^^^^^^
+   |
+   = note: `GameState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variant `BossFight` is never constructed
+  --> src\states.rs:35:5
+   |
+26 | pub enum InGameState {
+   |          ----------- variant in this enum
+...
+35 |     BossFight,
+   |     ^^^^^^^^^
+   |
+   = note: `InGameState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `max_floors` is never read
+  --> src\resources.rs:14:9
+   |
+8  | pub struct GameConfig {
+   |            ---------- field in this struct
+...
+14 |     pub max_floors: u32,
+   |         ^^^^^^^^^^
+   |
+   = note: `GameConfig` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `coins_collected` and `rooms_cleared` are never read
+  --> src\resources.rs:39:9
+   |
+35 | pub struct GameStats {
+   |            --------- fields in this struct
+...
+39 |     pub coins_collected: u32,
+   |         ^^^^^^^^^^^^^^^
+...
+45 |     pub rooms_cleared: u32,
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `GameStats` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `unlocked_characters`, `unlocked_weapons`, `total_coins`, and `highest_floor` are never read
+  --> src\resources.rs:54:9
+   |
+52 | pub struct PlayerSaveData {
+   |            -------------- fields in this struct
+53 |     /// 宸茶В閿佽鑹?54 |     pub unlocked_characters: Vec<String>,
+   |         ^^^^^^^^^^^^^^^^^^^
+55 |     /// 宸茶В閿佹鍣?56 |     pub unlocked_weapons: Vec<String>,
+   |         ^^^^^^^^^^^^^^^^
+57 |     /// 鎬婚噾甯?58 |     pub total_coins: u32,
+   |         ^^^^^^^^^^^
+59 |     /// 鏈€楂樻ゼ灞傝褰?60 |     pub highest_floor: u32,
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `PlayerSaveData` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `player_atlas`, `enemy_atlas`, `weapon_atlas`, `tile_atlas`, and `ui_atlas` are never read
+  --> src\resources.rs:66:9
+   |
+65 | pub struct SpriteAssets {
+   |            ------------ fields in this struct
+66 |     pub player_atlas: Handle<TextureAtlasLayout>,
+   |         ^^^^^^^^^^^^
+67 |     pub enemy_atlas: Handle<TextureAtlasLayout>,
+   |         ^^^^^^^^^^^
+68 |     pub weapon_atlas: Handle<TextureAtlasLayout>,
+   |         ^^^^^^^^^^^^
+69 |     pub tile_atlas: Handle<TextureAtlasLayout>,
+   |         ^^^^^^^^^^
+70 |     pub ui_atlas: Handle<TextureAtlasLayout>,
+   |         ^^^^^^^^
+   |
+   = note: `SpriteAssets` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `sfx` and `music` are never read
+  --> src\resources.rs:76:9
+   |
+75 | pub struct AudioAssets {
+   |            ----------- fields in this struct
+76 |     pub sfx: HashMap<String, Handle<AudioSource>>,
+   |         ^^^
+77 |     pub music: HashMap<String, Handle<AudioSource>>,
+   |         ^^^^^
+   |
+   = note: `AudioAssets` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: variant `Secret` is never constructed
+   --> src\resources.rs:102:5
+    |
+95  | pub enum RoomType {
+    |          -------- variant in this enum
+...
+102 |     Secret,
+    |     ^^^^^^
+    |
+    = note: `RoomType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `heal` is never used
+  --> src\components.rs:22:12
+   |
+12 | impl Health {
+   | ----------- method in this implementation
+...
+22 |     pub fn heal(&mut self, amount: f32) {
+   |            ^^^^
+
+warning: field `max` is never read
+  --> src\components.rs:35:9
+   |
+33 | pub struct Armor {
+   |            ----- field in this struct
+34 |     pub current: f32,
+35 |     pub max: f32,
+   |         ^^^
+   |
+   = note: `Armor` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `regen_rate` is never read
+  --> src\components.rs:49:9
+   |
+46 | pub struct Energy {
+   |            ------ field in this struct
+...
+49 |     pub regen_rate: f32,
+   |         ^^^^^^^^^^
+   |
+   = note: `Energy` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `crit_chance` and `crit_multiplier` are never read
+  --> src\components.rs:76:9
+   |
+74 | pub struct Attack {
+   |            ------ fields in this struct
+75 |     pub damage: f32,
+76 |     pub crit_chance: f32,
+   |         ^^^^^^^^^^^
+77 |     pub crit_multiplier: f32,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `Attack` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Player`, `Enemy`, and `Environment` are never constructed
+   --> src\components.rs:104:5
+    |
+103 | pub enum DamageSource {
+    |          ------------ variants in this enum
+104 |     Player,
+    |     ^^^^^^
+105 |     Enemy,
+    |     ^^^^^
+106 |     Environment,
+    |     ^^^^^^^^^^^
+    |
+    = note: `DamageSource` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `looping` is never read
+   --> src\components.rs:129:9
+    |
+125 | pub struct AnimationState {
+    |            -------------- field in this struct
+...
+129 |     pub looping: bool,
+    |         ^^^^^^^
+    |
+    = note: `AnimationState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated function `new` is never used
+   --> src\components.rs:133:12
+    |
+132 | impl AnimationState {
+    | ------------------- associated function in this implementation
+133 |     pub fn new(frame_count: usize, fps: f32, looping: bool) -> Self {
+    |            ^^^
+
+warning: variant `Neutral` is never constructed
+   --> src\components.rs:158:5
+    |
+155 | pub enum Team {
+    |          ---- variant in this enum
+...
+158 |     Neutral,
+    |     ^^^^^^^
+    |
+    = note: `Team` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `random_position_in_range` is never used
+ --> src\utils.rs:7:8
+  |
+7 | pub fn random_position_in_range(min: Vec2, max: Vec2) -> Vec2 {
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `direction_to` is never used
+  --> src\utils.rs:16:8
+   |
+16 | pub fn direction_to(from: Vec2, to: Vec2) -> Vec2 {
+   |        ^^^^^^^^^^^^
+
+warning: function `angle_to_direction` is never used
+  --> src\utils.rs:21:8
+   |
+21 | pub fn angle_to_direction(angle: f32) -> Vec2 {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `direction_to_angle` is never used
+  --> src\utils.rs:26:8
+   |
+26 | pub fn direction_to_angle(direction: Vec2) -> f32 {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `lerp` is never used
+  --> src\utils.rs:31:8
+   |
+31 | pub fn lerp(a: f32, b: f32, t: f32) -> f32 {
+   |        ^^^^
+
+warning: function `smooth_step` is never used
+  --> src\utils.rs:36:8
+   |
+36 | pub fn smooth_step(edge0: f32, edge1: f32, x: f32) -> f32 {
+   |        ^^^^^^^^^^^
+
+warning: function `random_direction` is never used
+  --> src\utils.rs:42:8
+   |
+42 | pub fn random_direction() -> Vec2 {
+   |        ^^^^^^^^^^^^^^^^
+
+warning: function `random_in_circle` is never used
+  --> src\utils.rs:49:8
+   |
+49 | pub fn random_in_circle(center: Vec2, radius: f32) -> Vec2 {
+   |        ^^^^^^^^^^^^^^^^
+
+warning: function `point_in_rect` is never used
+  --> src\utils.rs:57:8
+   |
+57 | pub fn point_in_rect(point: Vec2, rect_center: Vec2, rect_half_size: Vec2) -> bool {
+   |        ^^^^^^^^^^^^^
+
+warning: `soul_knight` (bin "soul_knight") generated 64 warnings (run `cargo fix --bin "soul_knight"` to apply 5 suggestions)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 5.78s
